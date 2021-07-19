@@ -89,7 +89,7 @@ Next, set ```-job```, which is a unique job identifier. This will create some fo
 
 If the job_name is not specified, it'll just be a timestamp.
 
-Next, set '''-pbs''' to generate a .pbs file for submission to HPC. 
+Next, set ```-pbs``` to generate a .pbs file for submission to HPC. 
 
 By default, the .pbs file will run all of the scripts too. If you want to do a dry-run (generate all the scripts) without actually executing them, add the flag ```-no_execute```
 
