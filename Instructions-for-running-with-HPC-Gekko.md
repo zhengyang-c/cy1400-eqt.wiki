@@ -83,7 +83,7 @@ There are a few necessary options, the rest are optional but probably needed if 
 
 First, use ```-encode``` to enable node distribution. This "encodes" all the needed metadata to a file that can be accessed by multiple nodes.
 
-Next, set the ```-i INPUT``` where INPUT refers to the list of stations. 
+Next, set the ```-i INPUT``` where INPUT refers to the list of stations. You MUST use the ABSOLUTE PATH for input.
 
 Next, set ```-job```, which is a unique job identifier. This will create some folders in the project root. By default, the output "encoded file" goes to PROJECT_ROOT/node_encode/$job_name.
 
@@ -93,9 +93,9 @@ Next, set '''-pbs''' to generate a .pbs file for submission to HPC.
 
 By default, the .pbs file will run all of the scripts too. If you want to do a dry-run (generate all the scripts) without actually executing them, add the flag ```-no_execute```
 
-If the SAC_CSV file was not made in step 2, add ```-make_sac_csv``` flag, and specify the ```-s START_DAY -e END_DAY``` in a Year.Julian format (e.g. ```-s 2020.001 -e 2020.005```) 
+If the SAC_CSV file was not made in step 2, add ```-make_sac_csv``` flag, and specify the ```-s START_DAY -e END_DAY``` in a Year.Julian format (e.g. ```-s 2020.001 -e 2020.005```), and it is saved using the job_name. 
 
-If the SAC_CSV file was already made in step 2, or if you are running this more than once, use the flag ```-sac_select SAC_CSV_FILE``` to specify the path to the generated file. 
+If the SAC_CSV file was already made in step 2, use the flag ```-sac_select SAC_CSV_FILE``` to specify the path to the generated file. If you are generating the SAC_CSV using the ```make_sac_csv``` flag, DO NOT use -sac_select
 
 Subsequently, pick and choose from the following list of scripts to run from.
 
@@ -117,6 +117,26 @@ If you only need to run a specific script, ensure that the previous parts have a
 Other options: 
 ```-n_multi NO_OF_RUNS```: by default, this is 20, but you can set it here.
 ```-snr_threshold```: by default, a threshold of S_SNR > 8 is used, but the number can be changed here. 
+
+## Submitting the .PBS file
+
+The PBS file is generated as pbs/$JOB_NAME (remember that -job specifies job_name). Run ```$ qsub pbs/$JOB_NAME``` to submit the script and start execution.
+
+If the ```-no_execute``` flag is used, you can go to ```pbs/runtime_scripts/$JOB_NAME```. Start a new qsub interactive instance and run one of these scripts to test whether the pipeline works or not. Each script in this folder corresponds to one station. 
+
+# Examples:
+
+```python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/30jun_rerun.txt -job 30jun_rerun_Apr1 -make_sac_csv -s 2020.092 -e 2020.107 -pbs  -write_hdf5 -run_eqt -merge_csv -recompute_snr -filter_csv -plot_eqt -write_headers```
+
+For each station in 30jun_rerun.txt, run the whole pipeline (from prediction to plotting) between 2020.092 and 2020.107. I need to use ```-make_sac_csv``` because I haven't generated it previously.
+
+```python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/30jun_rerun.txt -job 30jun_rerun_May2 -pbs -plot_eqt -write_headers```
+
+Here, I've already run ```-make_sac_csv``` on another day, so the script knows where to look (inside a folder called "station_time"). Hence, there's no need to specify the SAC_CSV file. I just need to re-cut the SAC files and write headers, so I only select those two options.
+
+```python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/TG-TS.txt -job 24jun_TG-TS_Jan-Mar -s 2020.001 -e 2020.091 -pbs -write_hdf5 -run_eqt -merge_csv -recompute_snr -filter_csv -plot_eqt -write_headers -no_execute```
+
+Similar to previous examples, but ```-no_execute``` is specified, which lets me check the generated scripts / lets me run them individually to debug. 
 
 
 
