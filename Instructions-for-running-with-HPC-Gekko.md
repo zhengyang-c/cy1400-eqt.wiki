@@ -105,7 +105,7 @@ If all the options are selected, everything will be done in the correct order.
 
 If you only need to run a specific script, ensure that the previous parts have already been run. 
 
-1. ```-sac_to_hdf5```, which creates the HDF5 file from all the SAC file
+1. ```-write_hdf5```, which creates the HDF5 file from all the SAC file
 2. ```-run_eqt```, which runs EQTransformer prediction 20 times (default)
 3. ```-merge_csv```, which merges the picks from multiple runs using a 2 second window. 
 4. ```-recompute_snr```, which recomputes the SNR in a 1s window before the P and S pick.
