@@ -42,6 +42,10 @@ Edit ```config.txt```, specifying the following.
 
 # Using it
 
+In summary, since Gekko Job arrays allow you pass one number (0, 1, 2, ..) to a script, we're using that number as a unique identifier. We write metadata to a .csv file, and use the unique identifier to find all the metadata we need. This also generates the python scripts that will be run upon execution. 
+
+This generates a .pbs job, and when run, executes all the generated python scripts, performing tasks according to the options set. 
+
 
 ## 1. Get a list of all available SAC files
 
