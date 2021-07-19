@@ -57,6 +57,8 @@ This generates a .csv file that points to all the available .SAC files in the pa
 
 Create a text file, $STATION_LIST, with station names separated by line breaks.
 
+Note that there MUST be more than ONE station in this station list. If you want a workaround, just specify 2 stations anyway, and refer to "Submitting the PBS file" below. 
+
 After this, you can generate a csv file that points to the paths of the SAC files. Alternatively, this step can be performed later (preferred).
 
 Run:
@@ -121,6 +123,8 @@ Other options:
 ## Submitting the .PBS file
 
 The PBS file is generated as pbs/$JOB_NAME (remember that -job specifies job_name). Run ```$ qsub pbs/$JOB_NAME``` to submit the script and start execution.
+
+This will run all the scripts inside ```pbs/runtime_scripts/$JOB_NAME```. If you look inside that folder, ```0.sh``` will run for the first station specified in your station list, ```1.sh``` for the second station specified in your station list, and so on.
 
 If the ```-no_execute``` flag is used, you can go to ```pbs/runtime_scripts/$JOB_NAME```. Start a new qsub interactive instance and run one of these scripts to test whether the pipeline works or not. Each script in this folder corresponds to one station. 
 
