@@ -117,7 +117,9 @@ If you only need to run a specific script, ensure that the previous parts have a
 
 
 Other options: 
+
 ```-n_multi NO_OF_RUNS```: by default, this is 20, but you can set it here.
+
 ```-snr_threshold```: by default, a threshold of S_SNR > 8 is used, but the number can be changed here. 
 
 ## Submitting the .PBS file
