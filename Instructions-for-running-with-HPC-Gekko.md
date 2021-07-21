@@ -67,7 +67,7 @@ After this, you can generate a csv file that points to the paths of the SAC file
 
 Run:
 
-```python multi_station.py -sf $STATION_LIST -s START_DAY -e END_DAY $ALL_SAC_FILES $OUTPUT_SAC_CSV_FILE```
+```python multi_station.py -sf $STATION_LIST -s START_DAY -e END_DAY -i $ALL_SAC_FILES -o $OUTPUT_SAC_CSV_FILE```
 
 where ```$STATION_LIST``` was created in step 2, ```START_DAY/END_DAY``` include the year and Julian day (e.g. 2020.002, 2020.151, etc.) and ```$ALL_SAC_FILES``` is the output from step 1. 
 
