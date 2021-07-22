@@ -44,6 +44,8 @@ Edit ```config.txt```, specifying the following.
 
 In summary, since Gekko Job arrays allow you pass one number (0, 1, 2, ..) to a script, we're using that number as a unique identifier. We write metadata to a .csv file, and use the unique identifier to find all the metadata we need. This also generates the python scripts that will be run upon execution. 
 
+Also: inside the $PROJECT_ROOT folder, create the directories: (detection, pbs, log, node_encode)
+
 This generates a .pbs job, and when run, executes all the generated python scripts, performing tasks according to the options set. 
 
 
