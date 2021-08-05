@@ -9,8 +9,28 @@ D | ```real_preprocess.py``` | Takes in a compiled event table (B), generating f
 
 # Preparing REAL output to run with hypoDD
 
-hypoDD tutorial file (readable):
-REAL documentation (awful): 
+hypoDD tutorial file (very readable): https://pubs.usgs.gov/of/2001/0113/pdf/hypoDD.pdf
+REAL documentation (awful to read): https://github.com/Dal-mzhang/REAL/blob/master/REAL_userguide_July2021.pdf
+
+## Steps:
+
+### 1 Collate REAL output using A.5:
+
+```python
+python -pha -i SEARCH_DIR -o OUTPUT_FILE
+```
+
+where ```SEARCH_DIR``` contains all the REAL and Picks folders that are used by REAL, and ```OUTPUT_FILE``` is where you want the phase file to go.
+
+### 2 Run ```ph2dt```
+
+Edit ph2dt.inp and run ```ph2dt```
+
+### Run ```hypoDD```
+
+### Collate hypoDD outputs
+
+
 
 (Add hypoDD to PATH if not already done so) 
 
@@ -28,4 +48,5 @@ Station file and phase file are described as (1) and (2) above. This will output
 
 1) We're only using the catalogue timings. Edit the lines for dt.ct, event.sel, and the station file. 
 2) Configure accordingly (data type selection, event clustering, solution control). Use 2 for LSQR since the problem size is pretty big and I don't think hypoDD has enough memory or something with 2000 or so events.
-3) Data Weighting: doesn't really matter if you're only using only catalogue times but the maximum distance probably matters. Set to -9 to ignore. 
+3) Data Weighting: doesn't really matter if you're only using only catalogue times but the maximum distance probably matters. Set to -9 to ignore. Not too sure what damping does (I think if you increase NITER it'll run more times)
+4) Input your 1D velocity model, set CID to 0 so it will relocate all clusters. 
