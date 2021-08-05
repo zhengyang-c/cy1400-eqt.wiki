@@ -10,6 +10,7 @@ D | ```real_preprocess.py``` | Takes in a compiled event table (B), generating f
 # Preparing REAL output to run with hypoDD
 
 hypoDD tutorial file (very readable): https://pubs.usgs.gov/of/2001/0113/pdf/hypoDD.pdf
+
 REAL documentation (awful to read): https://github.com/Dal-mzhang/REAL/blob/master/REAL_userguide_July2021.pdf
 
 ## Steps:
