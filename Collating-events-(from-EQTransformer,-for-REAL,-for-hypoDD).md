@@ -17,7 +17,7 @@ REAL documentation (awful to read): https://github.com/Dal-mzhang/REAL/blob/mast
 ### 1 Collate REAL output using A.5:
 
 ```python
-python -pha -i SEARCH_DIR -o OUTPUT_FILE
+python collect_latlon.py -pha -i SEARCH_DIR -o OUTPUT_FILE
 ```
 
 where ```SEARCH_DIR``` contains all the REAL and Picks folders that are used by REAL, and ```OUTPUT_FILE``` is where you want the phase file to go.
@@ -35,7 +35,7 @@ Edit hypoDD.inp and run ```hypoDD```
 Use A.3 to convert hypoDD output into a .csv catalogue (so normal human beings can read it):
 
 ```python
-python -reloc -i RELOC_FILE -o OUTPUT_CSV_FILE
+python collect_latlon.py -reloc -i RELOC_FILE -o OUTPUT_CSV_FILE
 ```
 
 At this point, you should have a **event catalogue** with hypocentral locations. 
