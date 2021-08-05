@@ -28,13 +28,30 @@ Edit ph2dt.inp and run ```ph2dt```
 
 ### Run ```hypoDD```
 
+Edit hypoDD.inp and run ```hypoDD```
+
 ### Collate hypoDD outputs
 
+Use A.3 to convert hypoDD output into a .csv catalogue (so normal human beings can read it):
+
+```python
+python -reloc -i RELOC_FILE -o OUTPUT_CSV_FILE
+```
+
+At this point, you should have a **event catalogue** with hypocentral locations. 
+
+Check that you've already used script B to generate the compiled detections from EQT as well. 
+Use script C to compile an event-based catalogue:
+
+```python
+python organise_by_event.py EQT_CSV PHASE_JSON RELOC_CSV OUTPUT_FOLDER
+```
 
 
-(Add hypoDD to PATH if not already done so) 
 
 ## Required files:
+
+(Add hypoDD to PATH if not already done so) 
 
 1) station coordinate file (STA / LAT / LON) or some equivalent
 2) Collated phase file from A.5
