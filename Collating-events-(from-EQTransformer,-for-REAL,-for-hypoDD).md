@@ -48,9 +48,29 @@ Use script C to compile an event-based catalogue:
 python organise_by_event.py EQT_CSV PHASE_JSON RELOC_CSV OUTPUT_FOLDER
 ```
 
+## Other stuff:
 
+### Plot REAL output on a map
+REAL generates a few files in each folder:
+1) ```catalog_sel.txt```: Each line contains 1 event with origin time, coordinates and depth, and no. of P/S picks.
+2) ```hypolocSA.dat```: Refined location from ```catalog_sel.txt``` by fixing location varying depth, then varying depth fixing location
+3) ```hypophase.dat```: File that can be fed into ```ph2dt``` from hypoDD
+4) ```phase_sel.txt```: For each event, list out all the phases (P/S) with its travel time and individual phase residual. The numbers seem to be different from ```hypophase.dat``` so I imagine ```hypophase.dat``` is more 'correct'. 
 
-## Required files:
+Honestly, I'm not sure which is used for ```hypophase.dat``` since that file is fed into hypoDD, so you'd imagine the 'more accurate' locations with the 'more accurate' travel times + I haven't read the M. Zhang REAL paper THAT carefully but I didn't see much mention.
+
+### To collate all the coordinates from REAL:
+
+```python
+python collect_latlon.py -cat -i INPUT_FOLDER -o OUTPUT_CSV -search_file hypo|cat
+```
+where INPUT_FOLDER is some parent folder; it's a recursive search for the indicated file.
+
+The search file option ```hypo``` represents hypolocSA.dat, while ```cat``` represents catalog_sel.txt for completion.
+
+I use ```hypo``` but default but just included the latter for completion. 
+
+## hypoDD: required files
 
 (Add hypoDD to PATH if not already done so) 
 
