@@ -45,12 +45,12 @@ These mappings could have been represented as a matrix operation (which would ma
 
 ## To rewrite SAC files
 ```python
-python remap_station.py -sac -sf SEARCH_FOLDER -st "SEARCH_TERM" -mapfile MAP_FILE -station_file STATION_FILE -o OUTPUT_SCRIPT
+python remap_station.py -sac -sf SEARCH_FOLDER -st "SEARCH_TERM" -map_file MAP_FILE -station_file STATION_FILE -o OUTPUT_SCRIPT
 ```
 
 ## To rewrite CSV files
 ```python
-python remap_station.py -csv -sf SEARCH_FOLDER -st "SEARCH_TERM" -mapfile MAP_FILE -station_file STATION_FILE
+python remap_station.py -csv -sf SEARCH_FOLDER -st "SEARCH_TERM" -map_file MAP_FILE -station_file STATION_FILE
 ```
 
 For CSV files, it will read through the 'station' column and overwrite any station names that 
