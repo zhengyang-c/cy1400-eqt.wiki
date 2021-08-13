@@ -1,3 +1,5 @@
+Scroll down to _Running the Scripts_ to skip the rest of my documentation. 
+
 # The Problem
 
 Each detection is assigned to one station. Each station is assigned to a pair of coordinates. However, the station coordinates can change (e.g. the physical location of the station is shifted). In this case, we want to remap the station from one to another, and also replace the coordinates.
@@ -17,7 +19,9 @@ I'm aware of the following station names:
 
 # How to remap:
 
-Create a 
+Create a text file representing the station remapping; currently it's month based but I might restructure it if the inputs change. Indicate the year and month separated by a space (the space in front of the # is not needed).
+
+For each station, the format is ```initial : final ``` (the space is not needed).
 
 ```
 # 2020 01
@@ -25,5 +29,11 @@ A02 : A54
 # 2020 03
 GE01 : GN01
 GE16 : GN16
-
 ```
+
+## Limitations
+
+These mappings could have been represented as a matrix operation (which would make it reversible as an orthogonal matrix, it's easy to apply multiple operations). However, since new stations can be created any time to represent new station coordinates, the matrix size may not be the same over time, at which point it's not worth trying to make this work.
+
+# Running the scripts
+
