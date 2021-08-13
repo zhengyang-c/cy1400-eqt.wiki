@@ -37,3 +37,10 @@ These mappings could have been represented as a matrix operation (which would ma
 
 # Running the scripts
 
+For CSV files, it will read through the 'station' column and overwrite any station names that 
+
+For CSV files the information doesn't really go anywhere? but it's like for book keeping? so it should be updated
+
+should remapping station names and coordinates be different tasks?? nah 
+
+For SAC files 
