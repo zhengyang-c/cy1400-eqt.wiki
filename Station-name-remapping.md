@@ -37,6 +37,16 @@ These mappings could have been represented as a matrix operation (which would ma
 
 # Running the scripts
 
+## To rewrite SAC files
+```python
+python remap_station.py -sac -sf SEARCH_FOLDER -st "SEARCH_TERM" -mapfile MAP_FILE -station_file STATION_FILE -o OUTPUT_SCRIPT
+```
+
+## To rewrite CSV files
+```python
+python remap_station.py -csv -sf SEARCH_FOLDER -st "SEARCH_TERM" -mapfile MAP_FILE -station_file STATION_FILE
+```
+
 For CSV files, it will read through the 'station' column and overwrite any station names that 
 
 For CSV files the information doesn't really go anywhere? but it's like for book keeping? so it should be updated
