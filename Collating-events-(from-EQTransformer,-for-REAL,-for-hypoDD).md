@@ -23,6 +23,12 @@ python collect_latlon.py -pha -i SEARCH_DIR -o OUTPUT_FILE
 
 where ```SEARCH_DIR``` contains all the REAL and Picks folders that are used by REAL, and ```OUTPUT_FILE``` is where you want the phase file to go.
 
+Also, convert the phase information into JSON format:
+
+```python
+python collect_latlon.py -json -i PHASE_FILE -o OUTPUT_JSON
+```
+
 ### 2 Run ```ph2dt```
 
 Edit ph2dt.inp and run ```ph2dt```
