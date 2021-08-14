@@ -54,7 +54,11 @@ Use script C to compile an event-based catalogue:
 python organise_by_event.py EQT_CSV PHASE_JSON RELOC_CSV OUTPUT_FOLDER
 ```
 
-There's a dry-run option + it's suppose to check if the file already exists? But the 
+There isn't a dry-run option, but at least it will not copy the file if it already exists. 
+
+Also, the SAC macro that adjusts the headers of the SAC waveforms is not dynamic; it just subtracts all of the times by the origin time, so I'm not actually sure what will happen if it's run multiple times and I haven't tested it; I assume it will become more negative.
+
+This means that if the organising script fails, you might have to delete the output archive and (first debug and then) try again.
 
 ## Other stuff: 
 
