@@ -54,7 +54,9 @@ Use script C to compile an event-based catalogue:
 python organise_by_event.py EQT_CSV PHASE_JSON RELOC_CSV OUTPUT_FOLDER
 ```
 
-## Other stuff:
+There's a dry-run option + it's suppose to check if the file already exists? But the 
+
+## Other stuff: 
 
 ### Plot REAL output on a map
 REAL generates a few files in each folder:
