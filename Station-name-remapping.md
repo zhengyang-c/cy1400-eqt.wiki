@@ -53,10 +53,6 @@ python remap_station.py -sac -sf SEARCH_FOLDER -st "SEARCH_TERM" -map_file MAP_F
 python remap_station.py -csv -sf SEARCH_FOLDER -st "SEARCH_TERM" -map_file MAP_FILE -station_file STATION_FILE
 ```
 
-For CSV files, it will read through the 'station' column and overwrite any station names that 
+For CSV files, it will read through the 'station' column and overwrite station names that match the mapping file. It will then rewrite the coordinates using the new station file with an expensive loop.
 
-For CSV files the information doesn't really go anywhere? but it's like for book keeping? so it should be updated
-
-should remapping station names and coordinates be different tasks?? nah 
-
-For SAC files 
+For SAC files, if the station and time condition is met, it will change the STLA, STLO, and KSTNM headers. Otherwise, it will just change STLA and STLO headers.
