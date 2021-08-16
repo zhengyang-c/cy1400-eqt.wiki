@@ -94,8 +94,9 @@ As an aside, since it requires height, along with lat and lon (and I don't have 
 
 ## 4. Generate the .PBS file for running over multiple nodes. 
 
-There are a lot of options for multi_station.py. 
+### General Configuration
 
+There are a lot of options for multi_station.py. 
 
 There are a few necessary options, the rest are optional but probably needed if you want the script to do anything. 
 
@@ -123,7 +124,7 @@ By default, the .pbs file will run all of the scripts too. If you want to do a d
 
 If the SAC_CSV file was already made in step 2, use the flag ```-sac_select SAC_CSV_FILE``` to specify the path to the generated file. If you are generating the SAC_CSV using the ```make_sac_csv``` flag, DO NOT use -sac_select.
 
-**Choosing subcomponents**
+### Choosing subcomponents
 
 Subsequently, pick and choose from the following list of scripts to run from; these are subcomponents that allow you to re-run them if you need to.
 
@@ -142,7 +143,7 @@ If you only need to run a specific script, ensure that the previous parts have a
 7. ```-write_headers```, which writes the headers to the SAC files (A, T0, lat/lon) and plots a .ps file
 
 
-**Other options: **
+###Other options: 
 
 ```-n_multi NO_OF_RUNS```: by default, this is 20, but you can set it here. Multiple runs are used because EQTransformer uses Dropout, so the number of events is non-deterministic. It was found that the events that showed up in every model run were usually good events. 
 
