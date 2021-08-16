@@ -51,7 +51,9 @@ This generates a .pbs job, and when run, executes all the generated python scrip
 
 ## 1. Get a list of all available SAC files
 
-```python multi_station.py --get $PARENT_SAC_FOLDER -o $OUTPUT_ALL_SAC_CSV_FILE```
+```python
+python multi_station.py --get $PARENT_SAC_FOLDER -o $OUTPUT_ALL_SAC_CSV_FILE
+```
 
 where ```$PARENT_SAC_FOLDER``` refers to the parent directory in which all the .SAC files of interest are being kept.
 
@@ -69,13 +71,17 @@ After this, you can generate a csv file that points to the paths of the SAC file
 
 Run:
 
-```python multi_station.py -sf $STATION_LIST -s START_DAY -e END_DAY -i $ALL_SAC_FILES -o $OUTPUT_SAC_CSV_FILE```
+```python
+python multi_station.py -sf $STATION_LIST -s START_DAY -e END_DAY -i $ALL_SAC_FILES -o $OUTPUT_SAC_CSV_FILE
+```
 
 where ```$STATION_LIST``` was created in step 2, ```START_DAY/END_DAY``` include the year and Julian day (e.g. 2020.002, 2020.151, etc.) and ```$ALL_SAC_FILES``` is the output from step 1. 
 
 ## 3. Generate station JSON
 
-```python multi_station.py -js $STATION_COORDS -i INPUT_FILE -o OUTPUT_FILE```
+```python
+python multi_station.py -js $STATION_COORDS -i INPUT_FILE -o OUTPUT_FILE
+```
 
 where ```$STATION_COORDS``` is a tab separated file giving the coordinates (lat/lon) of each station, ```$INPUT_FILE``` is a text file containing a line-break separated list of stations you want to run for, and ```$OUTPUT_FILE``` is the path to the output .json file. 
 
@@ -138,21 +144,36 @@ If the ```-no_execute``` flag is used, you can go to ```pbs/runtime_scripts/$JOB
 
 # Examples:
 
-```python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/30jun_rerun.txt -job 30jun_rerun_Apr1 -make_sac_csv -s 2020.092 -e 2020.107 -pbs  -write_hdf5 -run_eqt -merge_csv -recompute_snr -filter_csv -plot_eqt -write_headers```
+```python
+python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/30jun_rerun.txt -job 30jun_rerun_Apr1 -make_sac_csv -s 2020.092 -e 2020.107 -pbs  -write_hdf5 -run_eqt -merge_csv -recompute_snr -filter_csv -plot_eqt -write_headers
+```
 
 For each station in 30jun_rerun.txt, run the whole pipeline (from prediction to plotting) between 2020.092 and 2020.107. I need to use ```-make_sac_csv``` because I haven't generated it previously.
 
-```python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/30jun_rerun.txt -job 30jun_rerun_May2 -pbs -plot_eqt -write_headers```
+```python
+python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/30jun_rerun.txt -job 30jun_rerun_May2 -pbs -plot_eqt -write_headers
+```
 
 Here, I've already run ```-make_sac_csv``` on another day, so the script knows where to look (inside a folder called "station_time"). Hence, there's no need to specify the SAC_CSV file. I just need to re-cut the SAC files and write headers, so I only select those two options.
 
-```python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/TG-TS.txt -job 24jun_TG-TS_Jan-Mar -s 2020.001 -e 2020.091 -pbs -write_hdf5 -run_eqt -merge_csv -recompute_snr -filter_csv -plot_eqt -write_headers -no_execute```
+```python
+python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/TG-TS.txt -job 24jun_TG-TS_Jan-Mar -s 2020.001 -e 2020.091 -pbs -write_hdf5 -run_eqt -merge_csv -recompute_snr -filter_csv -plot_eqt -write_headers -no_execute
+```
 
 Similar to previous examples, but ```-no_execute``` is specified, which lets me check the generated scripts / lets me run them individually to debug. 
 
 
+# Notes on how it works
 
+## write_hdf5:
 
+## run_eqt:
+
+## merge_csv:
+
+## recompute_snr and filter_csv
+
+## plot_csv and header_writer
 
 
 
