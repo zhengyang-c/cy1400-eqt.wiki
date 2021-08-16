@@ -2,6 +2,12 @@ This wiki is maintained with the recognition that code is not 'self-documenting'
 
 My work email for any enquiries: [ZCHOONG001@e.ntu.edu.sg](mailto:ZCHOONG001@e.ntu.edu.sg)
 
+# Existing pages
+
+1. [Running EQTransformer with Gekko Job Array](https://github.com/zhengyang-c/cy1400-eqt/wiki/0.-How-to-run-EQTransformer-with-gekko)
+2. [Collating events for REAL and hypoDD relocation](https://github.com/zhengyang-c/cy1400-eqt/wiki/1.-Collating-events-(from-EQTransformer,-for-REAL,-for-hypoDD))
+3. [Notes on remapping station names](https://github.com/zhengyang-c/cy1400-eqt/wiki/2.-Station-name-remapping)
+
 # Future pages I want to add
 - Running EQTransformer pipeline without Gekko Job Array (single station)
 - Plotting in GMT
