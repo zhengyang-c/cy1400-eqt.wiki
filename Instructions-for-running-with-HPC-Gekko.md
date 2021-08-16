@@ -19,7 +19,7 @@ header_writer.py
 
 # Required libraries:
 
-Assumes that EQTransformer is already working.
+Assumes that EQTransformer is already working. Also assumes that you can activate your conda environment (that has EQT) within the Gekko Job Instance. If this doesn't work, switch to the branch ```module_load```. 
 
 - EQTransformer (along with tensorflow etc.)
 - obspy
@@ -27,7 +27,7 @@ Assumes that EQTransformer is already working.
 - numpy
 - h5py < 3.0 because tensorflow2 doesn't support h5py version 3.0
 
-The easiest way to install everything is to use ```conda``` to install everything (install EQTransformer first). This is strongly preferred over fighting dependency-hell.
+Use ```conda``` to install everything in a conda environment.. Install EQTransformer first, so the dependencies are based off that. 
 
 For EQTransformer installation, consult documentation at https://eqtransformer.readthedocs.io/en/latest/
 
@@ -93,6 +93,8 @@ The path to the output JSON file should match with line 4 of your ```config.txt`
 As an aside, since it requires height, along with lat and lon (and I don't have the data for the height of the station) I just use 100 as a placeholder value. This shouldn't have too many consequences because presumably for association you'd use a look-up table for the location of the station.
 
 ## 4. Generate the .PBS file for running over multiple nodes. 
+
+Since we are submitting an array job, we need to generate a PBS file to call it with our scripts. 
 
 ### General Configuration
 
