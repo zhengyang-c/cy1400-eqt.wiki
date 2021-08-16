@@ -1,6 +1,6 @@
 # Required files:
 
-(all available in the master branch)
+(all available in the master branch); I suppose you could clone the master branch of the repository, but it'll download all the other files as well. 
 
 
 ```
@@ -29,9 +29,11 @@ Assumes that EQTransformer is already working.
 
 The easiest way to install everything is to use ```conda``` to install everything (install EQTransformer first). This is strongly preferred over fighting dependency-hell.
 
+For EQTransformer installation, consult documentation at https://eqtransformer.readthedocs.io/en/latest/
+
 # Configuration
 
-Edit ```config.txt```, specifying the following.
+Edit ```config.txt```, specifying the following:
 
 1. Project root: where the directory keeping all the required scripts is
 2. Username: since it writes to your scratch disk on HPC, the username is needed to find ```/scratch/$username```
@@ -59,7 +61,7 @@ where ```$PARENT_SAC_FOLDER``` refers to the parent directory in which all the .
 
 Currently, it only looks inside folders matching "Deployed*MSEED" but that can be modified (line 58 of multi_station.py)
 
-This generates a .csv file that points to all the available .SAC files in the parent folder. 
+This generates a .csv file that points to all the available .SAC files in the parent folder. This is a look up table for our scripts to find the original SAC Files.
 
 ## 2. Decide what stations you'd like to run for
 
@@ -67,9 +69,10 @@ Create a text file, $STATION_LIST, with station names separated by line breaks.
 
 Note that there MUST be more than ONE station in this station list. If you want a workaround, just specify 2 stations anyway, and refer to "Submitting the PBS file" below. 
 
-After this, you can generate a csv file that points to the paths of the SAC files. Alternatively, this step can be performed later (preferred).
+After this, you can generate a csv file that points to station SAC files (a subset of all the SAC files found). 
+For convenience, this can be done later using the ```-make_sac_csv``` command below, which is preferred. 
 
-Run:
+If you want to generate it now:
 
 ```python
 python multi_station.py -sf $STATION_LIST -s START_DAY -e END_DAY -i $ALL_SAC_FILES -o $OUTPUT_SAC_CSV_FILE
@@ -93,6 +96,7 @@ As an aside, since it requires height, along with lat and lon (and I don't have 
 
 There are a lot of options for multi_station.py. 
 
+
 There are a few necessary options, the rest are optional but probably needed if you want the script to do anything. 
 
 First, use ```-encode``` to enable node distribution. This "encodes" all the needed metadata to a file that can be accessed by multiple nodes.
@@ -103,17 +107,27 @@ Next, set ```-job```, which is a unique job identifier. This will create some fo
 
 If the job_name is not specified, it'll just be a timestamp.
 
+If the SAC_CSV file was not made in step 2, add ```-make_sac_csv``` flag, and specify the ```-s START_DAY -e END_DAY``` in a Year.Julian format (e.g. ```-s 2020.001 -e 2020.005```), and it is saved using the job_name. 
+
+**If you are using the make_sac_csv flag, run the script with the flag first e.g.:**
+
+```python
+python multi_station.py -encode -i /home/zchoong001/cy1400/cy1400-eqt/station/TA_all.txt -s 2020.150 -e 2020.160 -job 7aug_nodropout_test -make_sac_csv
+```
+
+**subsequently, remove the -make_sac_csv flag (it just needs to be run once) and continue running the subcomponents that you need.**
+
 Next, set ```-pbs``` to generate a .pbs file for submission to HPC. 
 
 By default, the .pbs file will run all of the scripts too. If you want to do a dry-run (generate all the scripts) without actually executing them, add the flag ```-no_execute```
 
-If the SAC_CSV file was not made in step 2, add ```-make_sac_csv``` flag, and specify the ```-s START_DAY -e END_DAY``` in a Year.Julian format (e.g. ```-s 2020.001 -e 2020.005```), and it is saved using the job_name. 
+If the SAC_CSV file was already made in step 2, use the flag ```-sac_select SAC_CSV_FILE``` to specify the path to the generated file. If you are generating the SAC_CSV using the ```make_sac_csv``` flag, DO NOT use -sac_select.
 
-If the SAC_CSV file was already made in step 2, use the flag ```-sac_select SAC_CSV_FILE``` to specify the path to the generated file. If you are generating the SAC_CSV using the ```make_sac_csv``` flag, DO NOT use -sac_select
+**Choosing subcomponents**
 
-Subsequently, pick and choose from the following list of scripts to run from.
+Subsequently, pick and choose from the following list of scripts to run from; these are subcomponents that allow you to re-run them if you need to.
 
-Each script depends on the previous script i.e. you need to run ```sac_to_hdf5``` before using ```run_eqt```.
+Each script depends on the previous script i.e. you need to run ```sac_to_hdf5``` before using ```run_eqt``` because one of them depends on the other.
 
 If all the options are selected, everything will be done in the correct order.
 
@@ -128,9 +142,9 @@ If you only need to run a specific script, ensure that the previous parts have a
 7. ```-write_headers```, which writes the headers to the SAC files (A, T0, lat/lon) and plots a .ps file
 
 
-Other options: 
+**Other options: **
 
-```-n_multi NO_OF_RUNS```: by default, this is 20, but you can set it here.
+```-n_multi NO_OF_RUNS```: by default, this is 20, but you can set it here. Multiple runs are used because EQTransformer uses Dropout, so the number of events is non-deterministic. It was found that the events that showed up in every model run were usually good events. 
 
 ```-snr_threshold```: by default, a threshold of S_SNR > 8 is used, but the number can be changed here. 
 
