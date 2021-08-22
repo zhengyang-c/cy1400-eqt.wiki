@@ -99,11 +99,51 @@ OUTPUT_CSV_NAME | File name to create filtered and raw merged csv. This is NOT a
 
 # 4. Computing the P and S SNR 
 
-From my testing, it seems that 
+From my testing, I don't find the P and S SNR computed by EQTransformer to be reliable, because the numbers I get are somewhat different. 
+
+Before this SNR is computed, I bandpass filter from 1 to 45 Hz, with two corners. I also resample to 100 Hz, since that's the sampling frequency used by EQTransformer.
+
+```python
+st.filter('bandpass', freqmin = 1.0, freqmax = 45, corners = 2, zerophase = True)
+st.resample(100.0)		
+st.detrend('demean')
+```
+
+The scheme is to consider the time windows of 1s before and after a P/S pick, and then compute (1) the P/S SNR using the same scheme as Mousavi (2) and also the ratio of the squared sum of amplitudes.
+
+For SNR, I also rescale the number by converting into decibels (10 * log10(x)).
 
 # 5. Filtering EQTransformer outputs
 
+I used an s_snr_threshold, along with having multiple runs agree with each other, as a criteria to screen through picks, because it seemed to work in my testing.
+
+```python
+python INPUT_FILE OUTPUT_FILE -s_snr_threshold N -multi N
+```
+
+Argument | Description
+--- | ---
+INPUT_FILE | Input CSV file that was produced by recompute_snr/merge_csv depending on how you are using this
+OUTPUT_FILE | Output CSV file after filtering
+-s_snr_threshold N | I usually use 8
+-multi N | This is the number of times you repeated ```run_eqt.py```.
+
 # 6. Cutting the SAC files
+
+Even though the script name is ```plot_eqt.py``` it doesn't do any plotting. Previous it would use obspy to generate plots, but that was apparently very slow, and it was just faster to use SAC plotting.
+
+To achieve SAC plotting we write bash code to a file, and then execute it.
+
+This creates a folder ```sac_picks``` in the same directory as your input csv file. 
+
+```python
+python plot_eqt.py SAC_CSV CSV_FILE
+```
+
+Argument | Description
+--- | ---
+SAC_CSV |
+CSV_FILE | 
 
 # 7. Writing SAC headers and creating postscript plots
 
