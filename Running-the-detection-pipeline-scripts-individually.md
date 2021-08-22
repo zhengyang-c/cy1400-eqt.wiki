@@ -1,6 +1,7 @@
 ```
 TODO
-- Add a table lookup for sac_to_hdf5 writer s.t. it handles partial days as well (currently they're just dropped)
+- Add a table lookup for sac_to_hdf5 writer s.t. it handles partial days as well / preventing duplicates
+(currently they're just dropped)
 ```
 
 # Introduction
@@ -36,7 +37,7 @@ Follow up to [step 3](https://github.com/zhengyang-c/cy1400-eqt/wiki/0.-How-to-r
 Subsequently, run:
 
 ```python
-python sac_to_hdf5.py CSV_PATH STATION OUTPUT_FOLDER STATION_JSON [-t]
+python sac_to_hdf5.py CSV_PATH STATION OUTPUT_FOLDER STATION_JSON [-t LOG_FILE]
 ```
 
 Argument | Description
@@ -45,6 +46,7 @@ CSV_PATH | Path to a .csv file produced by ```multi_station.py```, mapping stati
 STATION | Name of station (One station only) 
 OUTPUT_FOLDER | Place to create HDF5 files, which EQTransformer reads in and applies the model on
 STATION_JSON | Produced by ```multi_station.py```, storing the station lat/lon info.
+-t LOG_FILE | Optional argument to print the runtime into a file. 
 
 ## Notes
 
@@ -58,6 +60,8 @@ Another issue is that ```sac_to_hdf5``` only works for ONE station, so if you ne
 
 # 2. Running EQTransformer with a model
 
+This uses the EQTransformer library to make predictions. Refer to his paper / repository for what the parameters do. 
+
 ```python
 python run_eqt.py HDF5_FOLDER MODEL_PATH OUTPUT_FOLDER
 ```
@@ -69,12 +73,33 @@ Argument | Description
 HDF5_FOLDER | The folder specified in the HDF5 creator script
 MODEL_PATH | The full path to the EQT model (obtainable from [Mousavi's repo](https://github.com/smousavi05/EQTransformer/tree/master/ModelsAndSampleData))
 OUTPUT_FOLDER | The folder in which to write detection outputs
+-t LOG_FILE | Optional argument to print the runtime into a file. 
 
 # 3. Merging the EQTransformer outputs
 
+If you did run ```run_eqt.py``` multiple times, the detection files should be merged. EQTransformer produces a .csv file with relevant event metadata. 
+
+This merging combines the .csv files from multiple runs (hopefully they're from the same station / time period, otherwise you don't need this script to merge them)
+
+Usually you will want to use:
+
+```python
+python merge_csv.py CSV_FOLDER MERGE_FOLDER OUTPUT_CSV_NAME -csv
+```
+
+Argument | Description
+--- | ---
+CSV_FOLDER | Parent folder containing detection folders from use_eqt.py. Usually it should contain more than one detection folder.
+MERGE_FOLDER | The new folder to put all the merged csv files in.
+OUTPUT_CSV_NAME | File name to create filtered and raw merged csv. This is NOT a file path, just the root name.
+-csv | Flag for do not attempt to move SAC files (previously plotting took place before merging)
+-keepPS | Flag to keep all P and S picks (even if it's null pick)
+-concat_only | Flag to concat files and output merge_raw only
 
 
 # 4. Computing the P and S SNR 
+
+From my testing, it seems that 
 
 # 5. Filtering EQTransformer outputs
 
