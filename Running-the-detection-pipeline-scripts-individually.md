@@ -136,14 +136,26 @@ To achieve SAC plotting we write bash code to a file, and then execute it.
 
 This creates a folder ```sac_picks``` in the same directory as your input csv file. 
 
+This cuts SAC files into the ```sac_picks``` folder. 
+
 ```python
 python plot_eqt.py SAC_CSV CSV_FILE
 ```
 
 Argument | Description
 --- | ---
-SAC_CSV |
-CSV_FILE | 
+SAC_CSV | SAC_CSV created by ```sac_to_hdf5.py``` (Yes, it makes a reprise so the script can find the original .SAC file and cut from there)
+CSV_FILE | csv file with the detections for which you'd like to cut SAC files
 
 # 7. Writing SAC headers and creating postscript plots
+
+```python
+python header_writer.py CSV_FILE
+```
+
+This is run after the SAC files have been cut into the ```sac_picks``` folder, and writes header info (A for P arrival, T0 for S arrival, F for when EQTransformer thinks the event is over).
+
+Argument | Description
+--- | ---
+CSV_FILE | csv file with the detections for which you'd like to write SAC headers
 
