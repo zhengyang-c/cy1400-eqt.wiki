@@ -20,6 +20,7 @@ My work email for any enquiries: [ZCHOONG001@e.ntu.edu.sg](mailto:ZCHOONG001@e.n
 # Notes:
 - http://theletterpsi.blogspot.com/2010/11/setting-dashed-line-style-on-pdf.html
 so obscure
+- http://www.verycomputer.com/283_b86f7a54ea05e4c0_1.htm from 1995
 
 # MIT License
 
