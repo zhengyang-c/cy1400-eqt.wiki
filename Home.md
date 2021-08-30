@@ -17,6 +17,10 @@ My work email for any enquiries: [ZCHOONG001@e.ntu.edu.sg](mailto:ZCHOONG001@e.n
 - SNR computation
 - Compiling REAL and hypoDD
 
+# Notes:
+- http://theletterpsi.blogspot.com/2010/11/setting-dashed-line-style-on-pdf.html
+so obscure
+
 # MIT License
 
 MIT License
