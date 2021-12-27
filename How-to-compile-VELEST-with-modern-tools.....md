@@ -5,6 +5,7 @@ We reference this blog post http://nota.tw/2011/04/21/adjust-velest-in-ubuntu/ a
 Modify the following (original, from their [source code distribution](https://seg.ethz.ch/software/velest.html)) :
 
 ```fortran
+C ORIGINAL
       subroutine CPUTIMER(cpusec)   ! Urs Kradolfer, 16.9.91
 c
 c     file: cputimer_unix.f
@@ -59,6 +60,7 @@ c
 change the internals of the subroutines into:
 
 ```fortran
+c MODIFIED
       subroutine CPUTIMER(cpusec)   ! Urs Kradolfer, 16.9.91
 c
 c     file: cputimer_unix.f
