@@ -58,7 +58,7 @@ c
 
 change the internals of the subroutines into:
 
-```
+```fortran
       subroutine CPUTIMER(cpusec)   ! Urs Kradolfer, 16.9.91
 c
 c     file: cputimer_unix.f
@@ -111,13 +111,14 @@ OLD
 Remove the comma for 'f6.1'
 
 ```fortran
+NEW
 10165 |         write(ifil,'(''North  rotate= '',f6.1)') rotate
 ```
 
 # Compile using GCC
 
 ```bash
-gcc -x f77 velest.f -o velest -std=legacy -lm -lgfortran
+$ gcc -x f77 velest.f -o velest -std=legacy -lm -lgfortran
 ```
 
 # Writeup
