@@ -4,9 +4,49 @@
 
 # Usage
 
+## Arguments you must have anyway:
+- Output folder: the desired name of your event_archive
+- eqt_csv (original EQT output)
+- real_csv (refer to section on collating REAL output)
+
+There are three phases that can be run individually or together (but please run at least one)
+
+1. ```--eqt_to_event``` or ```-ee```. 
+
+Link all the included phases inside the REAL file (produced in [this section](https://github.com/zhengyang-c/cy1400-eqt/wiki/1.-Collating-events-(from-EQTransformer,-for-REAL,-for-hypoDD)#1-collate-real-output-using-a5)) to the original EQT output (X_prediction.csv)
+
+**Required arguments**
+- real_json (refer to section on collating REAL output)
+- output_csv (EQT output, with column for event ID)
+- output_json (original json, with the absolute timestamps of the detection)
+
+2. ```eqt_to_sac```
+
+Link EQT detections with the original SAC files from which the detections were done.
+
+In my pipeline, the script for computing SNR also conveniently (yes!) writes the location down in a column ```source_file```, and includes ```sac_start_time```.
+
+This flag is included as a backup... and also for backwards compatibility. 
+
+Required arguments
+- sac_csv: produced by my ```multi_station.py``` utility (point 1 of [this page](https://github.com/zhengyang-c/cy1400-eqt/wiki/0.-How-to-run-EQTransformer-with-gekko#the-quick-and-dirty-if-its-already-set-up))
+- output_csv: the patched EQT detection file with the event ID inside (honestly... I could have done this with the original.. but never mind)
+
+
+3. ```write```
+
+Create scripts to actually cut the SAC files (30s before, 120s after P arrival) and to write the headers (A, T0, EVLA, EVLO, EVDP)
+
+Include the station file to write STLA and STLO and well.
+
+Shifts all timestamps to the origin time. Will also write DIST and BAZ headers (which reads the file in SAC, write headers, and saves)
+
+Execute ```cut.sh``` and ```header.sh``` inside your output folder. 
+
+
 # Usage that no one likes to read
 
-```bash
+```
 usage: cut_sac_from_timestamp.py [-h] [-eqt_csv EQT_CSV] [-rj REAL_JSON]
                                  [-oc OUTPUT_CSV] [-oj OUTPUT_JSON]
                                  [-sac_csv SAC_CSV] [-sf STATION_FILE] [-ee]
