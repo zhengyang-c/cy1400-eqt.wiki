@@ -6,6 +6,14 @@ If you create your own conda environment and then manually install the packages 
 
 # Resample SAC files to 100 Hz
 
+PhaseNet seems to be meant for 100 Hz inputs judging from how the timestamps are computed.
+
+(besides PhaseNet throws a warning if it's not 100Hz) 
+
+The .csv output includes the indices, while the json file does not have indices but has the timestamp.
+
+The t0 timestamp in the .csv output seems to be that of the start of the SAC file.
+
 For convenience, just make a copy of the original event archive
 
 ```
@@ -38,16 +46,3 @@ This .csv file writing is handled by ```preproc_phasenet.py```
 $ python preproc_phasenet.py input_folder output_csv
 ```
 where ```input_folder``` is the folder containing an event-based catalogue, which recursively looks for SAC files inside, and ```output_csv``` is the file that you intend to feed into PhaseNet
-
-
-
-
-# PhaseNet SAC input
-
-PhaseNet seems to be meant for 100 Hz inputs judging from how the timestamps are computed.
-
-(besides PhaseNet throws a warning if it's not 100Hz) 
-
-The .csv output includes the indices, while the json file does not have indices but has the timestamp.
-
-The t0 timestamp in the .csv output seems to be that of the start of the SAC file.
