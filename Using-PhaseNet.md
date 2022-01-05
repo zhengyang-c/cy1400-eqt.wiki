@@ -4,6 +4,8 @@ The conda install seems to work fine, except it doesn't install obspy
 
 If you create your own conda environment and then manually install the packages one by one with pip that would work too
 
+**Remember to install obspy first! it's the most finnicky package**
+
 # Resample SAC files to 100 Hz
 
 PhaseNet seems to be meant for 100 Hz inputs judging from how the timestamps are computed.
