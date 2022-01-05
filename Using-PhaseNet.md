@@ -7,14 +7,13 @@ If you create your own conda environment and then manually install the packages 
 # PhaseNet CSV input
 
 ```
-input.csv format
+input.csv
 ---
-
 fname,E,N,Z
 CI.BOM.2020-10-01T00:00 , CI.BOM.2020-10-01T00:00.HHE.sac , CI.BOM.2020-10-01T00:00.HHN.sac , CI.BOM.2020-10-01T00:00.HHZ.sac
 ```
 
-what ```fname``` is doesn't really matter, what matters are the 3-component files, which are relative from the ```data_dir``` argument that you feed into ```phasenet/predict.py``` (i.e. it can be something like foo/bar.sac).
+what ```fname``` is doesn't really matter, what matters are the 3-component files, which is just the path to the SAC file. This is relative from the ```data_dir``` argument that you feed into ```phasenet/predict.py``` (i.e. it can be something like foo/bar.sac).
 
 This .csv file writing is handled by ```preproc_phasenet.py```
 
