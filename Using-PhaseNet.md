@@ -4,6 +4,21 @@ The conda install seems to work fine, except it doesn't install obspy
 
 If you create your own conda environment and then manually install the packages one by one with pip that would work too
 
+# Resample SAC files to 100 Hz
+
+For convenience, just make a copy of the original event archive
+
+```
+sac
+> r */*SAC
+> interpolate delta 0.01
+> w over
+```
+
+The reason for using overwrite: I use a recursive search in the processing script for PhaseNet, so if I append symbols to the back of the SAC file, it feels a bit arbitrary and would rather just copy and paste the entire data archive. 
+
+Besides, you have to do the SAC interpolation yourself, so if you overwrite your own data that's not related to the script functionality. 
+
 # PhaseNet CSV input
 
 ```
