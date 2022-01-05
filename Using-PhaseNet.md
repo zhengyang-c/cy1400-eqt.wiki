@@ -1,0 +1,39 @@
+# Running phasenet:
+
+The conda install seems to work fine, except it doesn't install obspy
+
+If you create your own conda environment and then manually install the packages one by one with pip that would work too
+
+# PhaseNet CSV input
+
+```
+input.csv format
+---
+
+fname,E,N,Z
+CI.BOM.2020-10-01T00:00 , CI.BOM.2020-10-01T00:00.HHE.sac , CI.BOM.2020-10-01T00:00.HHN.sac , CI.BOM.2020-10-01T00:00.HHZ.sac
+```
+
+what ```fname``` is doesn't really matter, what matters are the 3-component files, which are relative from the ```data_dir``` argument that you feed into ```phasenet/predict.py``` (i.e. it can be something like foo/bar.sac).
+
+This .csv file writing is handled by ```preproc_phasenet.py```
+
+# Usage:
+
+```bash
+$ python preproc_phasenet.py input_folder output_csv
+```
+where ```input_folder``` is the folder containing an event-based catalogue, which recursively looks for SAC files inside, and ```output_csv``` is the file that you intend to feed into PhaseNet
+
+
+
+
+# PhaseNet SAC input
+
+PhaseNet seems to be meant for 100 Hz inputs judging from how the timestamps are computed.
+
+(besides PhaseNet throws a warning if it's not 100Hz) 
+
+The .csv output includes the indices, while the json file does not have indices but has the timestamp.
+
+The t0 timestamp in the .csv output seems to be that of the start of the SAC file.
