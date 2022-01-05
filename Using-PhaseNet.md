@@ -40,9 +40,23 @@ what ```fname``` is doesn't really matter, what matters are the 3-component file
 
 This .csv file writing is handled by ```preproc_phasenet.py```
 
-# Usage:
+# How to preprocess
 
 ```bash
 $ python preproc_phasenet.py input_folder output_csv
 ```
 where ```input_folder``` is the folder containing an event-based catalogue, which recursively looks for SAC files inside, and ```output_csv``` is the file that you intend to feed into PhaseNet
+
+# How to post-process PhaseNet output
+
+```bash
+$ python parse_phasenet.py input_json input_eqt_csv output_eqt_csv
+```
+
+where ```input_eqt_csv``` is known (i.e. you know) that it contains that needed phases, and where ```output_eqt_csv``` has a column for a unique identifier (station + timestamp), the EQT pick times (P and S), and finally two columns for the deltas between PhaseNet picking and EQT picking.
+
+This delta is computed using:
+
+```
+phase_net_timestamp - eqt_timestamp
+```
